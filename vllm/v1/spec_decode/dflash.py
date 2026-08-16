@@ -116,7 +116,7 @@ class DFlashProposer(SpecDecodeBaseProposer):
         # Q from query embeddings (bonus + mask tokens).
         batch_size = cad.batch_size()
         num_context = target_token_ids.shape[0]
-        num_query_per_req = 1 + self.num_speculative_tokens
+        num_query_per_req = self.num_speculative_tokens
         num_query_total = batch_size * num_query_per_req
 
         # Store for build_model_inputs_first_pass to use

@@ -553,8 +553,8 @@ def copy_and_expand_dflash_inputs_kernel(
     tl.store(out_input_ids_ptr + query_out, input_id, mask=is_query)
 
     # --- Token indices to sample (mask tokens, skip the bonus token) ---
-    is_sample = is_query & (query_off > 0)
-    sample_out_idx = req_idx * num_speculative_tokens + (query_off - 1)
+    is_sample = is_query
+    sample_out_idx = req_idx * num_speculative_tokens + query_off
     tl.store(
         out_token_indices_ptr + sample_out_idx,
         query_out,
